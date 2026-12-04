@@ -1,4 +1,4 @@
-# omixerRpm (development version)
+# omixerRpm 0.7.2 (2026-12-04)
 
 ## Web interface
 
