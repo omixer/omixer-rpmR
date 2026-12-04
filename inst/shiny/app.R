@@ -10,10 +10,54 @@ if (is.null(getOption("shiny.maxRequestSize"))) {
 resultPanel <- function(title, id) {
   nav_panel(
     title,
-    div(downloadButton(paste0("download_", id), "Download TSV", class = "btn-sm")),
-    DT::DTOutput(id)
+    div(downloadButton(paste0("download_", id), "Download TSV", class = "btn-sm btn-outline-secondary")),
+    # the table grows with its rows instead of scrolling inside the card
+    DT::DTOutput(id, fill = FALSE)
   )
 }
+
+# the module-path glyph: a module's steps on its path, three of five observed (coverage 0.6); in the header, and with
+# its explanation before the first run
+pathGlyph <- function(size = "small") {
+  observed <- c(TRUE, TRUE, FALSE, TRUE, FALSE)
+  steps <- lapply(seq_along(observed), function(i) {
+    tag("circle", list(cx = 4 + 18 * (i - 1), cy = 6, r = 4, class = if (observed[i]) "on" else "off"))
+  })
+  tag("svg", list(
+    class = paste0("path-glyph path-glyph-", size), viewBox = "0 0 80 12", role = "img",
+    "aria-label" = "A module path of five steps, three observed",
+    tag("line", list(x1 = 4, y1 = 6, x2 = 76, y2 = 6)), steps
+  ))
+}
+
+# the font of the app, also used by the charts
+appFont <- "'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif"
+
+theme <- bs_theme(
+  version = 5, bg = "#ffffff", fg = "#17222b", primary = "#2a78d6", secondary = "#5d6b76",
+  base_font = font_collection("Source Sans 3", "system-ui", "-apple-system", "Segoe UI", "sans-serif"),
+  "border-color" = "#dfe5e9", "border-radius" = "0.25rem", "font-size-base" = "0.9375rem",
+  "table-striped-bg" = "#f5f7f8"
+)
+
+# before the first run: what the app does, and how to start
+emptyState <- div(
+  class = "empty-state",
+  pathGlyph("large"),
+  h2("Upload a functinoal profile table to start"),
+  p(
+    "Omixer-RPM maps orthologs onto metabolic modules. A module is a path of reaction steps: its coverage is",
+    "the share of steps observed in a sample, and its abundance is estimated from the observed",
+    "steps."
+  ),
+  p(
+    "No table at hand? Try the example",
+    a("matrix.tsv",
+      href = "https://raw.githubusercontent.com/omixer/omixer-rpmR/main/tests/data/matrix.tsv", target = "_blank"
+    ),
+    "with the format \"Orthologs only\"."
+  )
+)
 
 # the message of a tab that needs results per taxon
 perTaxonOnly <- function(what) {
@@ -40,22 +84,25 @@ interactive <- function(chart, legend = "normal") {
   plotly::ggplotly(chart, tooltip = "text") |>
     plotly::layout(
       title = list(text = title, x = 0.01, xanchor = "left", xref = "container"), margin = list(t = 70),
-      legend = list(traceorder = legend)
+      legend = list(traceorder = legend), font = list(family = appFont)
     ) |>
     plotly::config(displaylogo = FALSE, modeBarButtonsToRemove = c("lasso2d", "select2d"))
 }
 
 ui <- page_sidebar(
-  title = "Omixer-RPM",
+  title = div(
+    class = "app-title", pathGlyph(), span(class = "app-name", "Omixer-RPM"),
+    span(class = "app-tagline", "Metabolic modules from KO profiles")
+  ),
+  theme = theme,
+  # the results grow with their content (long tables, the chord diagram); the page scrolls
+  fillable = FALSE,
+  tags$head(tags$link(rel = "stylesheet", href = "app.css")),
   sidebar = sidebar(
-    width = 340,
+    width = 320,
     fileInput("input_file", "Input table (TSV)", accept = c(".tsv", ".txt", "text/tab-separated-values")),
     selectInput("annotation", "Input format",
-      choices = c(
-        "Orthologs only" = "1",
-        "Taxon, then orthologs" = "2",
-        "HUMAnN KO table (humann_regroup_table, joined)" = "humann"
-      )
+      choices = c("Orthologs only" = "1", "Taxon, then orthologs" = "2", "HUMAnN KO table" = "humann")
     ),
     checkboxInput("ignore_taxonomy", "One result per sample (ignore taxa)", FALSE),
     selectInput("module_db", "Module database", choices = listDB(), selected = "GMMs.v1.07"),
@@ -64,42 +111,55 @@ ui <- page_sidebar(
       "!input.automatic_coverage",
       sliderInput("minimum_coverage", "Minimum module coverage", min = 0, max = 1, value = 0.3, step = 0.01)
     ),
-    selectInput("score_estimator", "Score estimator", choices = c("median", "average", "sum", "min")),
-    selectInput("complex_rule", "Complex steps",
-      choices = c(
-        "Present when any subunit is observed" = "any",
-        "Present when all subunits are observed" = "all"
+    accordion(
+      open = FALSE,
+      accordion_panel(
+        "Scoring options",
+        selectInput("score_estimator", "Score estimator", choices = c("median", "average", "sum", "min")),
+        selectInput("complex_rule", "A complex step is present when",
+          choices = c("Any subunit is observed" = "any", "Every subunit is observed" = "all")
+        ),
+        checkboxInput("normalize_by_length", "Divide module score by its length", FALSE),
+        checkboxInput("distribute", "Divide a shared ortholog's abundance over its modules (experimental)", FALSE)
       )
     ),
-    checkboxInput("normalize_by_length", "Divide module score by its length", FALSE),
-    checkboxInput("distribute", "Divide a shared ortholog's abundance over its modules (experimental)", FALSE),
-    input_task_button("run", "Run"),
-    p(class = "small text-muted", "Designed by", a("Omixer Solutions", href = "https://omixer.io/", target = "_blank"))
+    input_task_button("run", "Run", class = "btn-primary w-100"),
+    p(class = "credits", "Designed by", a("Omixer Solutions", href = "https://omixer.io/", target = "_blank"))
   ),
-  div(
-    downloadButton("download_merged", "Merged table (TSV)", class = "btn-sm"),
-    span(class = "small text-muted ms-2", "one row per sample and reported module: abundance and coverage")
-  ),
-  navset_card_underline(
-    resultPanel("Abundance", "abundance"),
-    resultPanel("Coverage", "coverage"),
-    nav_panel(
-      "Heatmap",
-      layout_columns(
-        col_widths = c(4, 8),
-        radioButtons("heatmap_measure", "Value", c("Abundance" = "abundance", "Coverage" = "coverage"), inline = TRUE),
-        sliderInput("heatmap_rows", "Modules shown (highest mean first)", min = 5, max = 100, value = 30, step = 5)
+  conditionalPanel("!output.has_results", emptyState),
+  conditionalPanel(
+    "output.has_results",
+    uiOutput("run_summary"),
+    navset_card_underline(
+      resultPanel("Abundance", "abundance"),
+      resultPanel("Coverage", "coverage"),
+      nav_panel(
+        "Heatmap",
+        layout_columns(
+          col_widths = c(4, 8),
+          radioButtons("heatmap_measure", "Value", c("Abundance" = "abundance", "Coverage" = "coverage"),
+            inline = TRUE
+          ),
+          sliderInput("heatmap_rows", "Modules shown (highest mean first)", min = 5, max = 100, value = 30, step = 5)
+        ),
+        uiOutput("heatmap_chart")
       ),
-      uiOutput("heatmap_chart")
-    ),
-    nav_panel("Taxa", uiOutput("taxa_panel")),
-    nav_panel("Taxa \u00d7 modules", uiOutput("chord_panel")),
-    nav_panel(
-      "Coverage cutoff",
-      plotly::plotlyOutput("cutoff", height = "460px"),
-      p(
-        class = "small text-muted",
-        "Computed with a second run at cutoff 0 and the same settings, when this tab is first opened."
+      nav_panel("Taxa", uiOutput("taxa_panel")),
+      nav_panel("Taxa \u00d7 modules", uiOutput("chord_panel")),
+      nav_panel(
+        "Coverage cutoff",
+        plotly::plotlyOutput("cutoff", height = "460px"),
+        p(
+          class = "small text-muted",
+          "Computed with a second run at cutoff 0 and the same settings, when this tab is first opened."
+        )
+      ),
+      nav_spacer(),
+      nav_item(
+        downloadButton("download_merged", "Merged table",
+          class = "btn-sm btn-outline-secondary",
+          title = "One row per sample and reported module, with its abundance and coverage (TSV)"
+        )
       )
     )
   )
@@ -133,9 +193,29 @@ server <- function(input, output, session) {
     if (!is.null(modules)) {
       results(list(
         modules = modules, abundance = asDataFrame(modules, "abundance"), coverage = asDataFrame(modules, "coverage"),
-        cutoff = modules@cutoff, automatic = settings$minimum.coverage == -1, settings = settings
+        cutoff = modules@cutoff, automatic = settings$minimum.coverage == -1, settings = settings,
+        file = input$input_file$name
       ))
     }
+  })
+
+  # the results, or what the app does before the first run
+  output$has_results <- reactive(!is.null(results()))
+  outputOptions(output, "has_results", suspendWhenHidden = FALSE)
+
+  output$run_summary <- renderUI({
+    req(results())
+    table <- results()$abundance
+    rows <- if ("Taxon" %in% colnames(table)) "taxon and module pairs" else "modules"
+    cutoff <- if (is.na(results()$cutoff)) {
+      "no module observed"
+    } else {
+      sprintf("coverage cutoff %s (%s)", format(results()$cutoff), if (results()$automatic) "learned" else "given")
+    }
+    p(class = "run-summary", HTML(sprintf(
+      "<strong>%s</strong>: %d %s reported in %d samples, %s.", htmltools::htmlEscape(results()$file), nrow(table),
+      rows, length(sampleColumns(table)), cutoff
+    )))
   })
 
   for (id in c("abundance", "coverage")) {
@@ -143,7 +223,11 @@ server <- function(input, output, session) {
       table <- id
       output[[table]] <- DT::renderDT({
         req(results())
-        DT::datatable(results()[[table]], rownames = FALSE, options = list(scrollX = TRUE, pageLength = 25))
+        # 4 significant digits on screen; the downloads keep every digit
+        shown <- results()[[table]]
+        samples <- sampleColumns(shown)
+        shown[samples] <- lapply(shown[samples], signif, digits = 4)
+        DT::datatable(shown, rownames = FALSE, options = list(scrollX = TRUE, pageLength = 25))
       })
       output[[paste0("download_", table)]] <- downloadHandler(
         filename = if (table == "abundance") "modules.tsv" else "modules-coverage.tsv",
@@ -244,7 +328,10 @@ server <- function(input, output, session) {
     )
   })
   output$chord <- r2d3::renderD3({
-    r2d3::r2d3(chordData(chord(), chordModuleNames()), script = chordScript, d3_version = "6", options = chordColours)
+    r2d3::r2d3(chordData(chord(), chordModuleNames()),
+      script = chordScript, d3_version = "6",
+      options = c(chordColours, font = appFont)
+    )
   })
   output$chord_key <- renderUI({
     p(

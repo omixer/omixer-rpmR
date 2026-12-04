@@ -157,6 +157,11 @@ test.shinyChartsWithoutTaxa <- function() {
     checkTrue(grepl("need results per taxon", output$chord_panel$html, fixed = TRUE))
     checkEquals(results()$cutoff, 0.3)
     checkTrue(!results()$automatic)
+    # one line on what was run
+    checkTrue(grepl(
+      "<strong>matrix.tsv</strong>: [0-9]+ modules reported in 2 samples, coverage cutoff 0.3 \\(given\\)",
+      output$run_summary$html
+    ))
   })
 }
 

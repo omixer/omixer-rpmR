@@ -1,0 +1,175 @@
+/* Omixer-RPM app. Blue (#2a78d6, the charts' first series) marks data and the one action, Run; the rest is ink and
+   grey. Source Sans 3 is bundled (fonts/, SIL Open Font License), so the app loads nothing from outside. */
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/source-sans-3-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/source-sans-3-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --rpm-page: #f5f7f8;
+  --rpm-ink: #17222b;
+  --rpm-muted: #5d6b76;
+  --rpm-rule: #dfe5e9;
+  --rpm-data: #2a78d6;
+  --rpm-data-deep: #184f95;
+  --rpm-off: #c9d2d9;
+}
+
+/* header: the module-path glyph, the name and what the app does */
+.app-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.app-title .path-glyph {
+  align-self: center;
+}
+.app-name {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.app-tagline {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--rpm-muted);
+}
+
+/* the module-path glyph: a module's steps on its path, filled when observed */
+.path-glyph line {
+  stroke: var(--rpm-off);
+  stroke-width: 1.5;
+}
+.path-glyph circle {
+  stroke-width: 1.5;
+}
+.path-glyph .on {
+  fill: var(--rpm-data);
+  stroke: var(--rpm-data);
+}
+.path-glyph .off {
+  fill: #ffffff;
+  stroke: var(--rpm-off);
+}
+.path-glyph-small {
+  width: 64px;
+  height: 10px;
+  overflow: visible;
+}
+.path-glyph-large {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  overflow: visible;
+}
+.path-glyph-large text {
+  font-size: 6px;
+  fill: var(--rpm-muted);
+  text-anchor: middle;
+}
+
+/* the main area: the page colour around one result surface */
+.bslib-page-sidebar > .main,
+.bslib-sidebar-layout > .main {
+  background: var(--rpm-page);
+}
+
+/* before a run: what the app does, and how to start */
+.empty-state {
+  max-width: 34rem;
+  margin: 8vh auto 0;
+  padding: 0 1rem;
+}
+.empty-state h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 2rem 0 0.75rem;
+}
+.empty-state p {
+  color: var(--rpm-muted);
+  line-height: 1.55;
+}
+
+/* after a run: one line on what was run */
+.run-summary {
+  margin: 0 0 0.75rem;
+  color: var(--rpm-muted);
+}
+.run-summary strong {
+  color: var(--rpm-ink);
+  font-weight: 600;
+}
+
+/* hairline surfaces, no shadows */
+.card {
+  box-shadow: none;
+  border-color: var(--rpm-rule);
+}
+.nav-underline .nav-link.active,
+.nav-underline .nav-link:hover {
+  color: var(--rpm-ink);
+}
+.nav-underline .nav-link.active {
+  border-bottom-color: var(--rpm-data);
+}
+
+/* the sidebar: dense controls, the options that rarely change folded away */
+.bslib-sidebar-layout > .sidebar {
+  font-size: 0.9375rem;
+}
+.sidebar .accordion {
+  --bs-accordion-border-color: var(--rpm-rule);
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-active-color: var(--rpm-ink);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(42, 120, 214, 0.25);
+  margin-bottom: 1rem;
+}
+.sidebar .accordion-button {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 0.6rem 0.75rem;
+}
+.sidebar .form-group,
+.sidebar .shiny-input-container {
+  margin-bottom: 0.9rem;
+}
+.sidebar .credits {
+  margin-top: auto;
+  font-size: 0.8125rem;
+  color: var(--rpm-muted);
+}
+
+/* tables: numbers in aligned columns */
+table.dataTable td,
+table.dataTable th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* a visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--rpm-data);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

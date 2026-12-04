@@ -3,7 +3,7 @@
 // pointing at a link shows its taxon, module and value there.
 //
 // data (chordData() in R/plots.R): kinds ("taxon" or "module"), labels (on the circle), names (in the centre) and a
-// symmetric matrix of the links. options: the colours (chordColours).
+// symmetric matrix of the links. options: the colours (chordColours) and the font.
 
 svg.selectAll("*").remove();
 
@@ -17,7 +17,7 @@ const ribbon = d3.ribbon().radius(inner - 2);
 
 const chart = svg.append("g")
   .attr("transform", `translate(${width / 2},${height / 2})`)
-  .style("font-family", "system-ui, -apple-system, 'Segoe UI', sans-serif");
+  .style("font-family", options.font);
 
 const links = chart.append("g")
   .selectAll("path")

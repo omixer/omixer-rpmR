@@ -1,3 +1,14 @@
+# omixerRpm (development version)
+
+## Web interface
+
+- A new look: the bundled Source Sans 3 font (no request to an outside font service), blue kept for the data and the
+  Run button, and a short explanation of module coverage before the first run.
+- After a run, one line says what was run: the file, the number of modules (or taxon and module pairs), samples and
+  the coverage cutoff.
+- The scoring options are folded under "Scoring options"; tables grow with their rows and show 4 significant digits
+  (the downloads keep every digit).
+
 # omixerRpm 0.7.1 (2026-11-19)
 
 ## Changes
