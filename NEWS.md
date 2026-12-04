@@ -1,3 +1,13 @@
+# omixerRpm (development version)
+
+## Documentation
+
+- The license notes in the README and DESCRIPTION say that the bundled module databases (GMMs and GBMs), like
+  omixer-rpm.jar, are under an Academic Non-commercial Software License Agreement, with links to their repositories.
+  This was already the case in earlier versions; the notes now say so.
+- LICENSE lists every bundled component that the MIT License does not cover (omixer-rpm.jar, the GMMs, the GBMs,
+  the Source Sans 3 font) with its license, and DESCRIPTION declares `License_restricts_use: yes`.
+
 # omixerRpm 0.7.2 (2026-12-04)
 
 ## Web interface

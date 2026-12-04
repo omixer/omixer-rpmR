@@ -20,9 +20,33 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Bundled omixer-rpm.jar
-----------------------
+Bundled components under their own licenses
+-------------------------------------------
 
-The MIT License covers the R code of this package only. The bundled `inst/java/omixer-rpm.jar` is licensed under
-an Academic Non-commercial Software License Agreement:
-https://github.com/raeslab/omixer-rpm/blob/master/LICENSE
+The MIT License above covers the R code and the web interface of this package only. The following bundled
+components are not covered by it, and are distributed under their own licenses:
+
+1. inst/java/omixer-rpm.jar (Omixer-RPM)
+   Copyright VIB and Vrije Universiteit Brussel.
+   Academic Non-commercial Software License Agreement:
+   https://github.com/raeslab/omixer-rpm/blob/master/LICENSE
+   Source: https://github.com/raeslab/omixer-rpm
+
+2. inst/extdata/GMMs.v1.07.txt and inst/extdata/GMMs.v1.07.names (gut metabolic modules, GMMs)
+   Copyright VIB and Vrije Universiteit Brussel.
+   Academic Non-commercial Software License Agreement for GMMs:
+   https://github.com/raeslab/GMMs/blob/master/LICENSE
+   Source: https://github.com/raeslab/GMMs
+
+3. inst/extdata/GBMs.v1.0.txt and inst/extdata/GBMs.v1.0.names (gut-brain modules, GBMs)
+   Under the same Academic Non-commercial Software License Agreement as the GMMs.
+   Source: https://github.com/raeslab/GBMs
+
+   Under these agreements, Omixer-RPM, the GMMs and the GBMs may be used for internal, non-commercial academic
+   research only; any commercial use needs a separate license from VIB. Manuscripts describing data obtained with
+   them should cite: Darzi Y, Falony G, Vieira-Silva S, Raes J. Towards biome-specific analysis of meta-omics data.
+   The ISME Journal 10:1025-1028 (2016, online 2015). https://doi.org/10.1038/ismej.2015.188
+
+4. inst/shiny/www/fonts/source-sans-3-*.woff2 (Source Sans 3)
+   Copyright 2010-2024 Adobe, with Reserved Font Name 'Source'.
+   SIL Open Font License, Version 1.1: inst/shiny/www/fonts/OFL.txt

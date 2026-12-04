@@ -7,12 +7,17 @@ Author: Youssef Darzi
 Maintainer: Youssef Darzi<youssef.darzi@omixer.io>
 Description: An R interface to the omixer-rpm for metabolic module profiling of microbiome samples,
     from KEGG KO profiles (with or without taxa) or HUMAnN KO tables.
-    The bundled omixer-rpm.jar is licensed under an Academic Non-commercial Software License Agreement,
-    <https://github.com/raeslab/omixer-rpm/blob/master/LICENSE>.
+    The bundled omixer-rpm.jar <https://github.com/raeslab/omixer-rpm> and module databases, GMMs
+    <https://github.com/raeslab/GMMs> and GBMs <https://github.com/raeslab/GBMs>, are licensed under an
+    Academic Non-commercial Software License Agreement.
 Imports: methods, utils
 SystemRequirements: Java (>= 21)
 Suggests: RUnit, shiny, bslib (>= 0.7.0), DT, ggplot2, plotly, r2d3
 License: MIT + file LICENSE
+License_restricts_use: yes
+Copyright: The bundled omixer-rpm.jar and the GMMs and GBMs module databases are copyright VIB and
+    Vrije Universiteit Brussel, under Academic Non-commercial Software License Agreements; the bundled
+    Source Sans 3 font is copyright Adobe, under the SIL Open Font License 1.1. See the file LICENSE.
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1

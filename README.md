@@ -89,5 +89,9 @@ Youssef Darzi, Gwen Falony, Sara Silva, Jeroen Raes. [Towards biome-specific ana
 data](https://www.nature.com/articles/ismej2015188), The ISME Journal, 2015.
 
 ## License
-MIT for the R code ([LICENSE](LICENSE)). The bundled omixer-rpm.jar is under an [Academic Non-commercial Software
-License Agreement](https://github.com/raeslab/omixer-rpm/blob/master/LICENSE).
+MIT for the R code ([LICENSE](LICENSE)). The bundled [omixer-rpm](https://github.com/raeslab/omixer-rpm) jar and
+module databases, [GMMs](https://github.com/raeslab/GMMs) and [GBMs](https://github.com/raeslab/GBMs), are each under
+an Academic Non-commercial Software License Agreement
+([omixer-rpm](https://github.com/raeslab/omixer-rpm/blob/master/LICENSE),
+[GMMs](https://github.com/raeslab/GMMs/blob/master/LICENSE)): internal, non-commercial academic research only;
+commercial use needs a separate license from VIB. Details of every bundled component in [LICENSE](LICENSE).

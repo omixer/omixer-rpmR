@@ -6,7 +6,7 @@
 \alias{omixerRpm-package}
 \title{omixerRpm: Metabolic module profiling of microbiome samples}
 \description{
-An R interface to the omixer-rpm for metabolic module profiling of microbiome samples, from KEGG KO profiles (with or without taxa) or HUMAnN KO tables. The bundled omixer-rpm.jar is licensed under an Academic Non-commercial Software License Agreement, \url{https://github.com/raeslab/omixer-rpm/blob/master/LICENSE}.
+An R interface to the omixer-rpm for metabolic module profiling of microbiome samples, from KEGG KO profiles (with or without taxa) or HUMAnN KO tables. The bundled omixer-rpm.jar \url{https://github.com/raeslab/omixer-rpm} and module databases, GMMs \url{https://github.com/raeslab/GMMs} and GBMs \url{https://github.com/raeslab/GBMs}, are licensed under an Academic Non-commercial Software License Agreement.
 }
 \details{
 \code{\link[=rpm]{rpm()}} turns KEGG KO profiles (with or without taxa, or HUMAnN KO tables) into module abundance and coverage,
